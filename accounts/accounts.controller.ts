@@ -65,7 +65,7 @@ function revokeToken(req: any, res: any, next: any) {
 
   if (!token) return res.status(400).json({ message: 'Token is required' });
 
-  if (!req.user.ownsToken(token) && req.user.role !== Role.Admin) {
+  if (!req.user.ownsTokens(token) && req.user.role !== Role.Admin) {
     return res.status(401).json({ message: 'Unauthorized' });
   }
 
